@@ -102,7 +102,21 @@ formulario.addEventListener("submit", function(e) {
         return;
     }
 
-    //10. MOSTRAR MENSAJE DE ÉXITO
+    //10. GUARDAR EL CONTACTO EN localStorage
+    // Creamos un objeto con la información que ingresó el usuario
+    const contacto = {
+        nombre: nombreUsuario,
+        email: correoUsuario,
+        telefono: telefonoUsuario,
+        asunto: asuntoUsuario,
+        mensaje: mensajeUsuario,
+        fecha: new Date().toLocaleString()
+    };
+
+    // Guardamos el contacto en el almacenamiento local del navegador
+    BibliotecaStorage.guardarContacto(contacto);
+
+    //11. MOSTRAR MENSAJE DE ÉXITO
     // Mostramos el mensaje de confirmación
     mensajeEnviado.textContent =
         "¡Formulario validado correctamente! Gracias " +
@@ -113,7 +127,7 @@ formulario.addEventListener("submit", function(e) {
     mensajeEnviado.style.display = "block";
 
 
-    //11. LIMPIAR EL FORMULARIO
+    //12. LIMPIAR EL FORMULARIO
     // Limpiamos todos los campos
     formulario.reset();
 
